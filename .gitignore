@@ -1,0 +1,4 @@
+**/node_modules/
+cloud-data/admin-setup-code.txt
+cloudfunctions/ledgerService/server-config.js
+cloud-data/*-private-backup.json

@@ -1,0 +1,20 @@
+{
+  "_id": "current",
+  "projects": {
+    "$size": 3
+  },
+  "projects.id": {
+    "$nin": [
+      "demo_paging_20261130_01",
+      "demo_paging_20261130_02",
+      "demo_paging_20261130_03",
+      "demo_paging_20261130_04",
+      "demo_paging_20261130_05",
+      "demo_paging_20261130_06",
+      "demo_paging_20261130_07",
+      "demo_paging_20261130_08",
+      "demo_paging_20261130_09",
+      "demo_paging_20261130_10"
+    ]
+  }
+}

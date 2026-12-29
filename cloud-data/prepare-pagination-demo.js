@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path')
+const topics=['校园阅读角','社区便民服务','长者数字课堂','儿童自然课堂','旧书循环计划','社区绿植养护','无障碍出行体验','公益手工课堂','校园节水宣传','冬季关怀走访']
+const projects=topics.map((topic,i)=>({id:'demo_paging_20261130_'+String(i+1).padStart(2,'0'),name:topic+'（示例）',location:'虚构示范点 '+(i+1),status:i<6?'进行中':i<8?'已结项':'已归档',description:'仅用于小程序分页和删除验收的虚构项目，不代表真实公益活动、募捐或资金收付。主题：'+topic+'。',progress:i<6?'示例阶段：方案准备中，尚无收支记录。':i<8?'示例阶段：活动已结项，无收支记录。':'示例阶段：项目已归档，无收支记录。',photos:[]}))
+const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'current.json'),'utf8'))
+require('../cloudfunctions/ledgerService/validation').validate({...fixture,projects:fixture.projects.concat(projects)})
+const write=(name,data)=>fs.writeFileSync(path.join(__dirname,name),JSON.stringify(data,null,2)+'\n')
+write('pagination-demo-projects.json',projects)
+write('pagination-demo-query.json',{_id:'current',projects:{$size:3},'projects.id':{$nin:projects.map(p=>p.id)}})
+write('pagination-demo-update.json',{$push:{projects:{$each:projects}}})
+console.log('Prepared 10 fictional projects; append only when the existing 3 projects remain and no demo IDs exist.')

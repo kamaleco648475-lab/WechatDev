@@ -1,0 +1,11 @@
+<import src="../../templates/pager.wxml"/>
+<view wx:if="{{authError}}" class="page error">{{authError}}<button bindtap="retryAuthentication">重试登录检查</button></view><block wx:if="{{authReady}}"><view class="page">
+ <view class="eyebrow">公益台账 / 我的捐赠</view><view class="title">我的捐赠记录</view>
+ <view class="notice">将微信身份码交给登记人员，登记后可查询本人记录。姓名、手机号仅在本人记录中筛选。</view>
+ <button class="secondary" bindtap="copyIdentity" disabled="{{!openid}}">复制我的微信身份码</button>
+ <view class="card"><input placeholder="姓名或手机号（可选）" value="{{query}}" bindinput="input" bindconfirm="refresh"/><button bindtap="refresh" loading="{{searching}}" disabled="{{searching}}">查询本人捐赠</button></view>
+ <view wx:if="{{loading}}" class="empty">正在读取捐赠记录…</view>
+ <view wx:elif="{{error}}" class="error">{{error}}<button bindtap="refresh">重新加载</button></view>
+ <block wx:else><view wx:for="{{records}}" wx:key="id" class="card"><view class="heading">{{item.projectName}}</view><view>{{item.date}} · ¥{{item.amount}}</view><view>{{item.note}}</view><view class="muted">{{item.name}} {{item.phone}}</view></view><view wx:if="{{!records.length}}" class="empty">暂无匹配记录，请联系登记管理员核对身份码</view></block>
+<template wx:if="{{!loading&&!error}}" is="pager" data="{{...paging,busy:searching}}"/></view>
+</block>

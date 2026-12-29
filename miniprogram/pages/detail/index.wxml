@@ -1,0 +1,10 @@
+<import src="../../templates/pager.wxml"/>
+<view class="page"><view wx:if="{{loading}}" class="empty">正在读取项目…</view><view wx:elif="{{error}}" class="error">{{error}}<button bindtap="refresh">重新加载</button></view><block wx:else>
+<view class="eyebrow">PROJECT / 项目公示</view><view class="title">{{project.name}}</view><view class="row"><view class="muted">{{project.location}}</view><text class="tag">{{project.status}}</text></view>
+<view class="card"><view class="heading">项目介绍</view><view class="body">{{project.description}}</view></view>
+<view class="card" wx:if="{{photos.length}}"><view class="heading">项目与现场照片</view><image wx:for="{{photos}}" wx:key="*this" src="{{item}}" mode="widthFix" style="width:100%;margin-top:20rpx" data-url="{{item}}" bindtap="previewPhoto"/></view><view wx:if="{{photoError}}" class="muted">{{photoError}}</view>
+<view class="card hero"><view class="heading">收支汇总 / 元</view><view class="grid"><view><view class="muted">收入</view><view class="amount">{{summary.income}}</view></view><view><view class="muted">支出</view><view class="amount">{{summary.expense}}</view></view><view><view class="muted">结余</view><view class="amount">{{summary.balance}}</view></view></view></view>
+<view class="card"><view class="heading">最新进展</view><view class="body">{{project.progress}}</view></view><view class="heading">收支明细</view>
+<view class="tabs"><view class="tab {{filter==='all'?'active':''}}" data-value="all" bindtap="filter">全部</view><view class="tab {{filter==='income'?'active':''}}" data-value="income" bindtap="filter">收入</view><view class="tab {{filter==='expense'?'active':''}}" data-value="expense" bindtap="filter">支出</view></view>
+<view class="card"><view wx:for="{{entries}}" wx:key="id" class="line"><view class="row"><view class="grow body">{{item.note}}</view><text class="{{item.type}}">{{item.type==='income'?'+':'-'}}{{item.amount}}</text></view><view class="muted">{{item.date}} · {{item.type==='income'?'收入':'支出'}}</view></view><view wx:if="{{!entries.length}}" class="empty">暂无此类记录</view></view>
+<template is="pager" data="{{...paging,busy:loading}}"/></block></view>

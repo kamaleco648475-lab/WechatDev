@@ -1,0 +1,21 @@
+<import src="../../templates/pager.wxml"/>
+<view class="page">
+ <view class="eyebrow">PUBLIC LEDGER / 公益公示</view>
+ <view class="title">每一份善意，都有记录</view>
+ <view class="subtitle">项目进展 · 收支公开 · 透明可查</view>
+ <view class="card project-search"><view class="heading">搜索项目</view><view class="project-search-controls"><view class="project-search-field"><input class="project-search-input" value="{{searchDraft}}" maxlength="40" bindinput="projectSearchInput" bindconfirm="searchProjects" confirm-type="search" placeholder="输入项目名称"/><button wx:if="{{searchDraft||projectQuery}}" class="project-search-clear" aria-label="清除搜索内容" bindtap="clearProjectSearch" disabled="{{loading||busy}}">×</button></view><button class="project-search-submit" bindtap="searchProjects" disabled="{{loading||busy}}">搜索</button></view></view>
+ <view class="notice">云端公示 · 仅展示已完成的收支，不提供募捐或支付</view>
+ <view wx:if="{{loading}}" class="empty">正在读取台账…</view>
+ <view wx:elif="{{error}}" class="error">{{error}}<button bindtap="refresh">重新加载</button></view>
+ <block wx:else>
+ <view class="card hero"><view class="row"><view class="heading">公益资金总览</view><text>{{count}} 个项目</text></view><view class="grid"><view><view class="muted">累计收入 / 元</view><view class="amount">{{summary.income}}</view></view><view><view class="muted">累计支出 / 元</view><view class="amount">{{summary.expense}}</view></view></view><view class="line" style="margin-top:24rpx"><view class="muted">账面结余 / 元</view><view class="amount">{{summary.balance}}</view></view></view>
+ <view class="heading">公益项目</view>
+ <view class="tabs"><view wx:for="{{['全部','进行中','已结项','已归档']}}" wx:key="*this" class="tab {{filter===item?'active':''}}" data-value="{{item}}" bindtap="filter">{{item}}</view></view>
+ <view wx:for="{{projects}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="detail"><view class="row"><view class="heading grow">{{item.name}}</view><view class="tag">{{item.status}}</view></view><view class="muted">{{item.location}}</view><view class="body" style="margin-top:20rpx">{{item.description}}</view><view class="grid"><view><view class="muted">收入</view><text class="income">¥ {{item.income}}</text></view><view><view class="muted">支出</view><text>¥ {{item.expense}}</text></view><view><view class="muted">结余</view><text>¥ {{item.balance}}</text></view></view><view class="link">查看项目与收支明细 →</view></view>
+ <view wx:if="{{!projects.length}}" class="empty">暂无符合条件的项目</view>
+ <template is="pager" data="{{...paging,busy:loading}}"/><view class="heading">公示公告</view><view wx:for="{{announcements}}" wx:key="id" class="card"><view class="heading">{{item.title}}</view><view class="muted">{{item.date}}</view><view class="body">{{item.content}}</view></view><view wx:if="{{!announcements.length}}" class="empty">暂无公告</view>
+ </block>
+ <view class="row"><button class="secondary grow" bindtap="mine">我的捐赠</button><button class="secondary grow" bindtap="manage">管理工作台</button></view>
+ <view class="row"><button class="secondary grow" bindtap="login">登录 / 注册</button><button class="secondary grow" bindtap="identity">身份管理</button></view>
+ <view class="muted">本程序只记录信息，不收取、不保管、不划转资金。</view>
+</view>

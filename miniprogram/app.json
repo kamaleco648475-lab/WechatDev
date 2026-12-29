@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/detail/index",
+    "pages/manage/index",
+    "pages/mine/index",
+    "pages/login/index",
+    "pages/identity/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "公益台账",
+    "navigationBarBackgroundColor": "#f5f7f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7f4"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
